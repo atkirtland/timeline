@@ -1,6 +1,5 @@
-const assert = require("node:assert/strict");
-require("./view.js");
-const c = globalThis.TimelineCore;
+import assert from "node:assert/strict";
+import * as c from "./core.js";
 const day = s => Date.parse(s + "T00:00:00Z");
 assert.equal(c.dateMs(2100), day("2100-01-01"));
 assert.equal(c.dateMs(2100), c.dateMs("2100-01-01"));

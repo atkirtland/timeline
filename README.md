@@ -5,7 +5,7 @@ An interactive DataviewJS timeline for Obsidian, with project/task timelines and
 ## Setup
 
 1. Install and enable the Obsidian Dataview community plugin, then enable **JavaScript Queries** in its settings.
-2. Place this repository in your vault, for example at `bin/timeline`. Keep `view.js` and `view.css` together.
+2. Place this repository in your vault, for example at `bin/timeline`. Keep `view.js`, `timeline-view.js`, `core.js` and `view.css` together.
 3. Copy `modes.example.json` to `modes.json`, or to another location in the vault such as `settings/modes.json`. Customize its patterns and colors.
 4. Copy the DataviewJS block from `misc-timeline.md` or `wiki-timeline.md` into a note. Adjust the view path, page query, project folder, and JSON path for your vault.
 
@@ -103,3 +103,5 @@ The view has no build step or runtime package dependencies beyond Obsidian and D
 ```sh
 node test-core.js
 ```
+
+The Dataview entry script imports the view as an ES module. If calling the view from a separate note at a custom installation location, set `moduleRoot` to the vault-relative folder containing the implementation. Reload Obsidian after editing JavaScript modules.
