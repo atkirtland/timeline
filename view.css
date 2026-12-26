@@ -39,3 +39,4 @@
 .native-timeline .nt-tooltip > div { margin-top: 3px; color: var(--text-muted); }
 .native-timeline .nt-status { padding: 5px 8px; border-top: 1px solid var(--background-modifier-border); color: var(--text-muted); font-size: 11px; }
 @media (max-width: 600px) { .native-timeline .nt-label { font-size: 10px; } .native-timeline .nt-toolbar { gap: 4px; } }
+.nt-error, .native-timeline .nt-status.nt-error { color: var(--text-error); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--font-ui-small); }

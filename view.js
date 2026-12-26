@@ -1,5 +1,6 @@
 /* Native Dataview timeline view. Keep this file dependency-free: Dataview executes it as a script. */
-(async function () {
+try {
+(function () {
   "use strict";
 
   const DAY = 86400000;
@@ -335,7 +336,10 @@
   const today = new Date(); today.setUTCHours(0, 0, 0, 0);
   const todayMs = today.getTime();
 
-  function pageArray(query) { try { return Array.from(dv.pages(query)); } catch (e) { return []; } }
+  function pageArray(query) {
+    try { return Array.from(dv.pages(query)); }
+    catch (error) { throw new Error(`Timeline page query failed (${query}): ${error.message || error}`, { cause: error }); }
+  }
   function under(path, folder) { return path === folder || path.startsWith(folder.replace(/\/$/, "") + "/"); }
 
   function miscModel() {
@@ -651,6 +655,18 @@
   }
 
   function render() {
+    try {
+      renderTimeline();
+      statusLine.classList.remove("nt-error");
+    } catch (error) {
+      console.error("Timeline rendering failed", error);
+      canvas.replaceChildren();
+      statusLine.classList.add("nt-error");
+      statusLine.textContent = "Timeline rendering failed: " + (error.message || error);
+    }
+  }
+
+  function renderTimeline() {
     canvas.replaceChildren(); tooltip.classList.remove("is-visible");
     const width = Math.max(320, canvas.clientWidth || root.clientWidth || 800), labelW = Math.min(240, Math.max(120, width * .25));
     const plotW = width - labelW, rows = visibleRows(), rowH = 30, axisH = 38, height = Math.max(100, axisH + rows.length * rowH + 8);
@@ -732,3 +748,11 @@
   const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(render) : null; observer?.observe(root);
   render();
 })();
+} catch (error) {
+  console.error("Timeline initialization failed", error);
+  if (typeof dv !== "undefined") {
+    dv.el("pre", "Timeline initialization failed: " + (error.message || error), { cls: "nt-error" });
+  } else {
+    throw error;
+  }
+}
